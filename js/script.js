@@ -112,7 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Klik tombol "Buka Undangan" membuka cover & memastikan musik langsung diputar
+  // 2. Klik tombol "Buka Undangan" membuka gerbang cover & memastikan musik langsung diputar
   if (btnOpenInvitation) {
     btnOpenInvitation.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -125,6 +125,14 @@ document.addEventListener('DOMContentLoaded', () => {
         openingCover.classList.add('is-opened');
       }
       document.body.classList.remove('locked-scroll');
+
+      // Pastikan elemen Hero di balik gerbang langsung aktif animasinya saat gerbang membuka
+      const heroReveals = document.querySelectorAll('#hero .reveal-on-scroll');
+      heroReveals.forEach((el, idx) => {
+        setTimeout(() => {
+          el.classList.add('is-visible');
+        }, 180 + idx * 110);
+      });
     });
   }
 
