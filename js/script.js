@@ -112,7 +112,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 2. Klik tombol "Buka Undangan" membuka gerbang cover & memastikan musik langsung diputar
+  // 2. Klik tombol "Buka Undangan" membuka Gerbang Wayang Kebelah (1.5s) & memekarkan Kembang Emas (1.8s)
+  const heroSection = document.getElementById('hero');
+
   if (btnOpenInvitation) {
     btnOpenInvitation.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -121,17 +123,25 @@ document.addEventListener('DOMContentLoaded', () => {
         tryPlayAudio();
       }
 
+      // Aktifkan Gerbang Wayang Kebelah (kiri: translateX(-100%), kanan: translateX(100%) selama 1.5s)
       if (openingCover) {
         openingCover.classList.add('is-opened');
       }
       document.body.classList.remove('locked-scroll');
 
-      // Pastikan elemen Hero di balik gerbang langsung aktif animasinya saat gerbang membuka
+      // Tepat saat celah tengah gerbang terbuka (300ms), mekarkan kelopak bunga emas di Hero selama 1.8s
+      setTimeout(() => {
+        if (heroSection) {
+          heroSection.classList.add('is-bloomed');
+        }
+      }, 300);
+
+      // Tampilkan elemen Hero secara bertahap seiring gerbang membuka
       const heroReveals = document.querySelectorAll('#hero .reveal-on-scroll');
       heroReveals.forEach((el, idx) => {
         setTimeout(() => {
           el.classList.add('is-visible');
-        }, 180 + idx * 110);
+        }, 250 + idx * 140);
       });
     });
   }
